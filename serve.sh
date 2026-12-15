@@ -3,6 +3,6 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-export PATH="$HOME/.local/share/gem/ruby/3.0.0/bin:$PATH"
+export PATH="$(ruby -e 'print Gem.user_dir')/bin:$PATH"
 
 exec bundle exec jekyll serve --livereload "$@"
